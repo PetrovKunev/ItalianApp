@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//d/Projects/**)",
+      "Bash(npx create-next-app@latest italian-app-temp --typescript --tailwind --eslint --app --src-dir --no-import-alias --use-npm)",
+      "Bash(npx create-next-app@latest italian-app-temp --typescript --tailwind --eslint --app --src-dir --no-import-alias --use-npm --no-turbopack)"
+    ]
+  }
+}

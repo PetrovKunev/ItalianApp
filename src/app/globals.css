@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --color-terracotta: #C75B39;
+  --color-terracotta-light: #D4795D;
+  --color-terracotta-dark: #A84A2E;
+  --color-olive: #5C7A3B;
+  --color-olive-light: #7A9B54;
+  --color-olive-dark: #4A6230;
+  --color-cream: #FFF8F0;
+  --color-cream-dark: #F5EDDE;
+  --color-navy: #1B2A4A;
+  --color-navy-light: #2D4470;
+  --color-sage: #8FAE7E;
+  --color-sage-dark: #6B8A5E;
+  --color-error: #C0392B;
+  --color-error-light: #E74C3C;
+  --color-warning: #E67E22;
+  --color-dark-bg: #1A1A2E;
+  --color-dark-surface: #252540;
+  --color-dark-card: #2D2D4A;
+  --color-dark-text: #E8E8F0;
+  --color-dark-muted: #9999B0;
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+.italian-text {
+  color: var(--color-terracotta);
+  font-weight: 500;
+}
+
+.dark .italian-text {
+  color: var(--color-terracotta-light);
+}
+
+/* Confetti animation */
+@keyframes confetti-fall {
+  0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+@keyframes bounce-in {
+  0% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes slide-up {
+  0% { transform: translateY(20px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(199, 91, 57, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(199, 91, 57, 0.6); }
+}
+
+.animate-bounce-in {
+  animation: bounce-in 0.5s ease-out;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.confetti-piece {
+  animation: confetti-fall 3s ease-in forwards;
+}
+
+/* Page transitions */
+.page-enter {
+  animation: slide-up 0.3s ease-out;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-terracotta);
+  border-radius: 3px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: var(--color-navy-light);
+}
